@@ -41,10 +41,10 @@ public class CategoriesController
 
     // add the appropriate annotation for a get action
     @GetMapping("{id}")
-    public Category getById(@PathVariable int id)
+    public ResponseEntity<Category> getById(@PathVariable int id)
     {
         // get the category by id
-        return categoryService.getById(id);
+        return ResponseEntity.ok(categoryService.getById(id));
     }
 
     // the url to return all products in category 1 would look like this
