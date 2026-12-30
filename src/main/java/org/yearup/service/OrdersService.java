@@ -28,12 +28,13 @@ public class OrdersService {
     }
 
 
-    @Transactional
+    @Transactional // The cart items move as a whole if one fails all fail
     public Order createOrder(int userId){
         Profile profile = profileRepository.findById(userId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Profile not found"));
         ShoppingCart cart = shoppingCartService.getUserCartById(userId);
         if (cart.getItems().isEmpty()) {
+            //instead of a return statement it's an HTTP status code exception carrying the status
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Cart is empty");
         }
         Order order = new Order(0, userId, LocalDateTime.now(), profile.getAddress(), profile.getCity(), profile.getState(), profile.getZip(), BigDecimal.ZERO);
