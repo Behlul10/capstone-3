@@ -14,6 +14,7 @@ import java.util.List;
 @RestController
 @PreAuthorize("isAuthenticated()")
 @RequestMapping("profile")
+@CrossOrigin
 public class ProfileController {
 
     private final UserService userService;
