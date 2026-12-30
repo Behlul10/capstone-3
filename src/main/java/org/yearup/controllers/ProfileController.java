@@ -26,14 +26,12 @@ public class ProfileController {
         this.userService = userService;
     }
 
-//    GET http://localhost:8080/profile NO body
     @GetMapping
     public Profile getProfile(Principal principal) {
         User user = userService.getByUserName(principal.getName());
         return profileRepository.findById(user.getId()).orElse(null);
     }
 
-//    PUT http://localhost:8080/profile Profile body
     @PutMapping
     public Profile putProfile(@RequestBody Profile profile, Principal principal) {
         User user = userService.getByUserName(principal.getName());

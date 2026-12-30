@@ -33,20 +33,7 @@ public class OrdersController {
         this.ordersService = ordersService;
 
     }
-    //Will need:
-    // model(s)
-    // a repository
-    // a service
-    // controller for order
 
-    //TODO:
-    // 1. It should retrieve the current user's shopping cart
-    // 2. create and insert a new order into the orders table
-    // 3. create an order line item for each shopping cart item and save each one
-    // Create a User via userservice
-
-
-    //        POST http://localhost:8080/orders NO body
     @PostMapping
     public ResponseEntity<Order> createOrder(Principal principal) {
         // The cart lives inside ShoppingCartService
