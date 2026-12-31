@@ -14,6 +14,25 @@ Users can:
 
 ## Screenshots
 
+The store has a dark and a light mode.
+
+| Dark mode | Light mode |
+|---|---|
+| ![Sign-in page in dark mode, with realistic eyes watching the password being typed](screenshots/sign-in-dark.png) | ![Sign-in page in light mode, with eyes inside flowers](screenshots/sign-in-light.jpg) |
+| ![Store page in dark mode, with filters and game covers](screenshots/store-dark.png) | ![Store page in light mode, with filters and game covers](screenshots/store-light.jpg) |
+
+**Face check after signing in** (optional, the video stays in the browser)
+
+![Face check asking the visitor to match a pose, with the camera picture inside a giant eye](screenshots/face-check.png)
+
+**Game page**
+
+![Game page for Kozy Night with its price, genre, stock and a Play now button](screenshots/game.png)
+
+**Cart**
+
+![Cart with three products, quantity buttons, the total and a Place order button](screenshots/cart.png)
+
 ## Interesting code
 [`OrderService`](src/main/java/org/yearup/service/OrdersService.java) - `createOrder` method
 ```java
