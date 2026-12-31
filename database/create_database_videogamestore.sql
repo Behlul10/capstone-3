@@ -135,7 +135,8 @@ VALUES  ('The Legend of Zelda: Breath of the Wild', 59.99, 1, 'Open-world advent
         ('Hogwarts Legacy', 59.99, 1, 'Experience magic in the wizarding world RPG.', 'hogwarts-legacy.jpg', 40, 1, 'RPG'),
         ('Resident Evil 4', 59.99, 1, 'Remake of the survival horror classic.', 're4-remake.jpg', 35, 0, 'Action'),
         ('Street Fighter 6', 59.99, 1, 'The legendary fighting series returns stronger.', 'street-fighter-6.jpg', 25, 0, 'Fighting'),
-        ('Starfield', 69.99, 1, 'Bethesda''s epic space exploration RPG.', 'starfield.jpg', 30, 1, 'RPG');
+        ('Starfield', 69.99, 1, 'Bethesda''s epic space exploration RPG.', 'starfield.jpg', 30, 1, 'RPG'),
+        ('Kozy Night', 0.00, 1, 'Cozy platformer game playable on web via itch.io.', 'cozy-night.png', 100, 1, 'Platformer');
 
 -- PC Games
 INSERT INTO products (name, price, category_id, description, image_url, stock, featured, subcategory) 
