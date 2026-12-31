@@ -81,7 +81,7 @@ The store has a dark and a light mode.
    mysql -u root -p -e "source database/create_database_videogamestore.sql"
    ```
 
-## Running the app
+## Running the API
 
 1. From the `capstone-3` folder, set your JDK 17 folder and MySQL password:
    ```bat
@@ -93,5 +93,17 @@ The store has a dark and a light mode.
    .\mvnw.cmd spring-boot:run
    ```
 3. Open http://localhost:8080/products to check that it works. Press `Ctrl + C` to stop it.
+
+## Running the front end
+
+The website is in its own repository: [shadow-district-frontend](https://github.com/Behlul10/shadow-district-frontend). Keep the API running while you use it.
+
+1. In a second Command Prompt window, download the front end:
+   ```bat
+   git clone https://github.com/Behlul10/shadow-district-frontend.git
+   cd shadow-district-frontend
+   ```
+2. Start it:
+   - **IntelliJ:** open the folder, open `index.html` and click the Chrome icon in the top right corner of the editor.
 
 **Test login:** username `user`, password `password`
