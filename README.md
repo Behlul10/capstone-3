@@ -15,6 +15,38 @@ Users can:
 ## Screenshots
 
 ## Interesting code
+[`OrderService`](src/main/java/org/yearup/service/OrdersService.java) - `createOrder` method
+```java
+    @Transactional // The cart items move as a whole if one fails all fail
+    public Order createOrder(int userId){
+        Profile profile = profileRepository.findById(userId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Profile not found"));
+        ShoppingCart cart = shoppingCartService.getUserCartById(userId);
+        if (cart.getItems().isEmpty()) {
+            //instead of a return statement it's an HTTP status code exception carrying the status
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Cart is empty");
+        }
+        Order order = new Order(0, userId, LocalDateTime.now(), profile.getAddress(), profile.getCity(), profile.getState(), profile.getZip(), BigDecimal.ZERO);
+        Order savedOrder = orderRepository.save(order);
+        for (ShoppingCartItem item : cart.getItems().values()) {
+            OrderLineItem lineItem = new OrderLineItem(
+                    0,
+                    savedOrder.getOrderId(),
+                    item.getProductId(),
+                    item.getProduct().getPrice(),
+                    item.getQuantity(),
+                    item.getDiscountPercent()
+            );
+            orderLineItemRepository.save(lineItem);
+        }
+        shoppingCartService.deleteCart(userId);
+        return savedOrder;
+    }
+```
+*Why it's interesting*: 
+- The method turns a temporary cart into a permanent order
+- Failure mode: The `@Transactional` annotation means that if one of at least one process fails like saving the order, saving the line items, or clearing the cart fails, everything rolls back. None of the orders are half complete and there are no lost carts.
+- Accurate History: It copies the price and shipping address at the time of order so if something changes over time we do not rely on the current data that could be different. 
 
 ## First-time setup (Windows Command Prompt)
 
